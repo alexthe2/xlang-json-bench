@@ -1,0 +1,5 @@
+py json.loads                704572.4 items/s
+py orjson.loads             2865668.9 items/s
+py msgspec.json decode      2835611.0 items/s
+py rapidjson.loads           932406.5 items/s
+dataset: 400000 items

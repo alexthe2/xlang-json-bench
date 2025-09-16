@@ -1,0 +1,3 @@
+dataset: 400000 items
+rs serde_json parse     2355698.7 items/s
+rs simd-json parse      2522190.0 items/s

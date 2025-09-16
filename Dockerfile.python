@@ -1,0 +1,16 @@
+# Dockerfile.python
+FROM python:3.13-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+COPY data/generate.py /work/data/generate.py
+COPY python/bench.py /work/python/bench.py
+
+RUN pip install --no-cache-dir orjson msgspec python-rapidjson
+
+ENV N=200000 FILE=/work/messages.ndjson
+CMD bash -lc '[[ -f "$FILE" ]] || python /work/data/generate.py --n "$N" --out "$FILE"; \
+              python /work/python/bench.py --file "$FILE"'

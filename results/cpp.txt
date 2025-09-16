@@ -1,0 +1,3 @@
+dataset: 400000 items
+cpp nlohmann/json parse 712808 items/s
+cpp RapidJSON parse    3207240 items/s

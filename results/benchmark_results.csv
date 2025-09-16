@@ -1,0 +1,9 @@
+language,library,items_per_sec
+cpp,nlohmann/json parse,712808.000
+cpp,RapidJSON parse,3207240.000
+py,json.loads,704572.400
+py,orjson.loads,2865668.900
+py,msgspec.json decode,2835611.000
+py,rapidjson.loads,932406.500
+rs,serde_json parse,2355698.700
+rs,simd-json parse,2522190.000
