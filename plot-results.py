@@ -71,21 +71,47 @@ def main():
             w.writerow([lang, name, f'{rate:.3f}'])
     print(f'Wrote {csv_path}')
 
-    # Prepare plot
+        # Prepare plot
     labels = [f'{lang.upper()} • {lib}' for lang, lib, _ in rows]
     values = [rate for _, _, rate in rows]
+    langs = [lang for lang, _, _ in rows]
 
-    # Single plot, default colors (no seaborn), no subplots
+    # Use a color-blind friendly palette
+    cb_palette = {
+        "py": "#E69F00",  # orange
+        "cpp": "#56B4E9", # blue
+        "rs": "#009E73",  # green
+    }
+    colors = [cb_palette.get(lang, "#999999") for lang in langs]
+
+    # Single plot
     plt.figure(figsize=(max(8, len(labels) * 0.6), 5))
-    plt.bar(labels, values)
-    plt.xticks(rotation=30, ha='right')
-    plt.ylabel('Items per second')
-    plt.title('Cross-language JSON deserialization throughput')
+    bars = plt.bar(labels, values, color=colors)
+
+    # Add text labels above each bar
+    for bar, value in zip(bars, values):
+        plt.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height(),
+            f"{((value // 1000)):.0f}k",
+            ha="center", va="bottom", fontsize=9
+        )
+
+    plt.xticks(rotation=30, ha="right")
+    plt.ylabel("Items per second")
+    plt.title("Cross-language JSON deserialization throughput")
+
+    # Add legend for language groups
+    from matplotlib.patches import Patch
+    legend_handles = [Patch(color=color, label=lang.upper()) for lang, color in cb_palette.items()]
+    plt.legend(handles=legend_handles, title="Language")
+
     plt.tight_layout()
 
-    png_path = outdir / 'benchmark_plot.png'
+    png_path = outdir / "benchmark_plot.png"
     plt.savefig(png_path, dpi=150)
-    print(f'Wrote {png_path}')
+    print(f"Wrote {png_path}")
+
 
 if __name__ == '__main__':
     main()
